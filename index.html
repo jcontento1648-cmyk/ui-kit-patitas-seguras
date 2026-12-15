@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="UI Kit de PatitasSeguras: botones, formularios, tarjetas e insignias con CSS3 puro.">
+  <title>PatitasSeguras | UI Kit</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Símbolo SVG reutilizable (patita) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="patita" viewBox="0 0 64 64">
+      <ellipse cx="32" cy="43" rx="15" ry="11" fill="currentColor"/>
+      <circle cx="13" cy="30" r="6.5" fill="currentColor"/>
+      <circle cx="25" cy="17" r="6.5" fill="currentColor"/>
+      <circle cx="39" cy="17" r="6.5" fill="currentColor"/>
+      <circle cx="51" cy="30" r="6.5" fill="currentColor"/>
+    </symbol>
+  </svg>
+
+  <a class="ir-contenido" href="#principal">Ir al contenido principal</a>
+
+  <header class="cabecera">
+    <div class="caja cabecera__fila">
+      <a class="logo" href="index.html">
+        <svg aria-hidden="true"><use href="#patita"/></svg>
+        <span>PatitasSeguras</span>
+      </a>
+      <nav aria-label="Componentes del UI Kit">
+        <ul class="pestanas">
+          <li><a href="#colores" aria-current="page">Colores</a></li>
+          <li><a href="#botones">Botones</a></li>
+          <li><a href="#formularios">Formularios</a></li>
+          <li><a href="#tarjetas">Tarjetas</a></li>
+          <li><a href="#insignias">Insignias</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="principal">
+
+    <section class="presentacion" aria-labelledby="titulo-principal">
+      <div class="caja">
+        <span class="presentacion__rotulo">Design System · Unidad 3</span>
+        <h1 id="titulo-principal">UI Kit de PatitasSeguras</h1>
+        <p>Biblioteca de componentes visuales reutilizables, escrita con CSS3 puro, que da una
+          línea gráfica consistente y accesible al sistema de control de rescate y adopción animal.</p>
+      </div>
+    </section>
+
+    <!-- ===== COLORES ===== -->
+    <section class="bloque-ui" id="colores" aria-labelledby="titulo-colores">
+      <div class="caja">
+        <h2 id="titulo-colores">Paleta de colores</h2>
+        <p class="bloque-ui__intro">Cada color es una variable declarada en <code>:root</code>.
+          Todos los componentes la consumen con <code>var(--c-...)</code>.</p>
+        <div class="columnas">
+          <div class="muestra-color muestra-color--primario">Primario <code>--c-primario</code></div>
+          <div class="muestra-color muestra-color--secundario">Secundario <code>--c-secundario</code></div>
+          <div class="muestra-color muestra-color--exito">Éxito <code>--c-exito</code></div>
+          <div class="muestra-color muestra-color--error">Error <code>--c-error</code></div>
+          <div class="muestra-color muestra-color--advertencia">Advertencia <code>--c-advertencia</code></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== BOTONES ===== -->
+    <section class="bloque-ui" id="botones" aria-labelledby="titulo-botones">
+      <div class="caja">
+        <h2 id="titulo-botones">Botones</h2>
+        <p class="bloque-ui__intro">Primario, secundario y de peligro, con estados <code>:hover</code>
+          y <code>:focus</code>. Pasa el cursor o usa la tecla Tab para verlos.</p>
+        <div class="contenedor-demo">
+          <div class="linea">
+            <button type="button" class="boton boton--primario">Registrar rescate</button>
+            <button type="button" class="boton boton--secundario">Solicitar adopción</button>
+            <button type="button" class="boton boton--peligro">Eliminar registro</button>
+            <button type="button" class="boton boton--contorno">Cancelar</button>
+          </div>
+          <h3 class="espacio-arriba">Tamaños y deshabilitado</h3>
+          <div class="linea">
+            <button type="button" class="boton boton--primario boton--chico">Chico</button>
+            <button type="button" class="boton boton--primario boton--grande">Grande</button>
+            <button type="button" class="boton boton--primario" disabled>Deshabilitado</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FORMULARIOS ===== -->
+    <section class="bloque-ui" id="formularios" aria-labelledby="titulo-formularios">
+      <div class="caja">
+        <h2 id="titulo-formularios">Formularios</h2>
+        <p class="bloque-ui__intro">Campos de texto y listas desplegables con borde, relleno y un
+          efecto de color y anillo al recibir el foco.</p>
+        <form class="contenedor-demo" action="#" onsubmit="return false">
+          <div class="columnas">
+            <div class="grupo">
+              <label class="grupo__rotulo grupo__rotulo--obligatorio" for="titulo-caso">Título del caso</label>
+              <input class="campo-form" type="text" id="titulo-caso" name="titulo-caso"
+                     placeholder="Ej.: gatita blanca del centro"
+                     required aria-describedby="nota-titulo">
+              <span class="grupo__nota" id="nota-titulo">Un nombre provisional para identificarlo.</span>
+            </div>
+            <div class="grupo">
+              <label class="grupo__rotulo grupo__rotulo--obligatorio" for="especie">Especie</label>
+              <select class="campo-form" id="especie" name="especie" required>
+                <option value="">Selecciona una opción</option>
+                <option>Perros</option>
+                <option>Gatos</option>
+                <option>Fauna silvestre</option>
+              </select>
+            </div>
+            <div class="grupo">
+              <label class="grupo__rotulo" for="correo">Correo de quien reporta</label>
+              <input class="campo-form" type="email" id="correo" name="correo"
+                     placeholder="persona@correo.com">
+            </div>
+            <div class="grupo">
+              <label class="grupo__rotulo" for="codigo">Código (solo lectura)</label>
+              <input class="campo-form" type="text" id="codigo" value="PS-009" disabled>
+            </div>
+          </div>
+
+          <fieldset class="seleccion">
+            <legend>Urgencia médica</legend>
+            <label><input type="radio" name="urgencia" value="alta"> Alta</label>
+            <label><input type="radio" name="urgencia" value="media" checked> Media</label>
+            <label><input type="radio" name="urgencia" value="baja"> Baja</label>
+          </fieldset>
+
+          <div class="grupo">
+            <label class="grupo__rotulo" for="detalle">Descripción del estado</label>
+            <textarea class="campo-form" id="detalle" name="detalle"
+                      placeholder="Cuenta en qué condiciones se encontró al animal"></textarea>
+          </div>
+
+          <div class="linea">
+            <button type="submit" class="boton boton--primario">Guardar caso</button>
+            <button type="reset" class="boton boton--contorno">Limpiar</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== TARJETAS ===== -->
+    <section class="bloque-ui" id="tarjetas" aria-labelledby="titulo-tarjetas">
+      <div class="caja">
+        <h2 id="titulo-tarjetas">Tarjetas</h2>
+        <p class="bloque-ui__intro">Contenedores con sombra y esquinas redondeadas para presentar los
+          datos de cada animal.</p>
+        <div class="columnas">
+
+          <article class="tarjeta-animal">
+            <div class="tarjeta-animal__cabecera">
+              <span class="tarjeta-animal__avatar" aria-hidden="true">L</span>
+              <div>
+                <h3 class="tarjeta-animal__nombre">Luna</h3>
+                <p class="tarjeta-animal__raza">Perra mestiza</p>
+              </div>
+            </div>
+            <div class="tarjeta-animal__cuerpo">
+              <ul class="tarjeta-animal__lista">
+                <li><span>Estado</span> <span class="insignia insignia--tratamiento">En tratamiento</span></li>
+                <li><span>Ingreso</span> <span>2 oct 2026</span></li>
+                <li><span>Encargada</span> <span>Dra. María Párraga</span></li>
+              </ul>
+            </div>
+            <div class="tarjeta-animal__acciones">
+              <span class="insignia insignia--alta">Alta</span>
+              <button type="button" class="boton boton--primario boton--chico">Ver ficha</button>
+            </div>
+          </article>
+
+          <article class="tarjeta-animal">
+            <div class="tarjeta-animal__cabecera">
+              <span class="tarjeta-animal__avatar" aria-hidden="true">M</span>
+              <div>
+                <h3 class="tarjeta-animal__nombre">Michi</h3>
+                <p class="tarjeta-animal__raza">Gato atigrado</p>
+              </div>
+            </div>
+            <div class="tarjeta-animal__cuerpo">
+              <ul class="tarjeta-animal__lista">
+                <li><span>Estado</span> <span class="insignia insignia--rescatado">Rescatado</span></li>
+                <li><span>Ingreso</span> <span>9 oct 2026</span></li>
+                <li><span>Encargado</span> <span>Luis Vera</span></li>
+              </ul>
+            </div>
+            <div class="tarjeta-animal__acciones">
+              <span class="insignia insignia--media">Media</span>
+              <button type="button" class="boton boton--primario boton--chico">Ver ficha</button>
+            </div>
+          </article>
+
+          <article class="tarjeta-animal">
+            <div class="tarjeta-animal__cabecera">
+              <span class="tarjeta-animal__avatar" aria-hidden="true">R</span>
+              <div>
+                <h3 class="tarjeta-animal__nombre">Rocky</h3>
+                <p class="tarjeta-animal__raza">Perro adulto</p>
+              </div>
+            </div>
+            <div class="tarjeta-animal__cuerpo">
+              <ul class="tarjeta-animal__lista">
+                <li><span>Estado</span> <span class="insignia insignia--adopcion">En adopción</span></li>
+                <li><span>Ingreso</span> <span>15 oct 2026</span></li>
+                <li><span>Encargado</span> <span>Dr. Carlos Mera</span></li>
+              </ul>
+            </div>
+            <div class="tarjeta-animal__acciones">
+              <span class="insignia insignia--baja">Baja</span>
+              <button type="button" class="boton boton--secundario boton--chico">Adoptar</button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== INSIGNIAS ===== -->
+    <section class="bloque-ui" id="insignias" aria-labelledby="titulo-insignias">
+      <div class="caja">
+        <h2 id="titulo-insignias">Insignias de urgencia y estado</h2>
+        <p class="bloque-ui__intro">Etiquetas de color para identificar de un vistazo la urgencia del
+          caso o su estado. Siempre llevan texto, no solo color.</p>
+        <div class="contenedor-demo">
+          <h3>Urgencia</h3>
+          <div class="linea">
+            <span class="insignia insignia--alta">Alta</span>
+            <span class="insignia insignia--media">Media</span>
+            <span class="insignia insignia--baja">Baja</span>
+          </div>
+          <h3 class="espacio-arriba">Estado del caso</h3>
+          <div class="linea">
+            <span class="insignia insignia--rescatado">Rescatado</span>
+            <span class="insignia insignia--tratamiento">En tratamiento</span>
+            <span class="insignia insignia--adopcion">En adopción</span>
+            <span class="insignia insignia--adoptado">Adoptado</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie-pagina">
+    <div class="caja">
+      <p>PatitasSeguras · UI Kit · Jean Pierre Contento Rosado · Desarrollo de Sistemas Informáticos, UTM</p>
+    </div>
+  </footer>
+</body>
+</html>
